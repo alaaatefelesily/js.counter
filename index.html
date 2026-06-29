@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JS project</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <style>
+       * {
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background:linear-gradient(135deg,#0f172a,#1e3a8a,#312e81);       
+            color: #bcbcb9;
+        }
+        h1, h2 {
+            text-align: center;
+            margin-top: 15px;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+        }
+        button {
+            margin:7px;
+            padding:8px 18px;
+            width:90px;
+            font-size:15px;
+            color:#fff;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+
+            background:rgba(255,255,255,0.12);
+            backdrop-filter:blur(12px);
+            -webkit-backdrop-filter:blur(12px);
+
+            border:1px solid rgba(255,255,255,0.25);
+            border-radius:14px;
+
+            box-shadow:
+            0 4px 12px rgba(0,0,0,.25),
+            inset 0 1px 1px rgba(255,255,255,.35);
+
+            cursor:pointer;
+            transition:all .25s ease;
+
+
+        }
+        button:hover{
+        background:rgba(255,255,255,0.22);
+        border-color:rgba(255,255,255,.45);
+        box-shadow:
+        0 8px 24px rgba(255, 254, 254, 0.25),
+        inset 0 1px 1px rgba(240, 235, 235, 0.35);
+
+        transform:translateY(-2px);
+        }
+        button:active{
+        transform:scale(0.90);
+        
+        }
+        p{
+            font-size: 40px;
+            margin: 10px;
+            color: #c4c5c5;
+            box-shadow: 0 4px 12px rgba(0,0,0,.25),
+            inset 0 1px 1px rgba(255,255,255,.35);
+            border-radius: 14px;
+            padding: 10px 20px;
+            font-weight: bold;
+            font-family: 'Arial', sans-serif;
+        }
+
+        
+
+    </style>
+
+    <h1>JS project</h1>
+    <h2>Counter</h2>
+    <p id="count" style="font-size:40px";>0</p>
+    
+    <button onclick="increaseCount()">+</button>
+    <button onclick="decreaseCount()">-</button>
+    <button onclick="resetCount()">Reset</button>
+    <button onclick="saveCount()">Save</button>
+    <button onclick="loadCount()">Load</button>
+
+    <script>
+
+        let count =0;
+        function updateCount(){
+            document.getElementById("count").innerHTML = count;
+        }
+
+        function increaseCount(){
+            count++;
+            updateCount();
+        }
+
+        function decreaseCount(){
+            count--;
+            updateCount();
+        }
+
+        function resetCount(){
+            count = 0;
+            updateCount();
+        }
+
+        function saveCount(){
+            localStorage.setItem("count", count);
+        }
+
+        function loadCount(){
+            let savedCount = localStorage.getItem("count");
+            if (savedCount !== null) {
+                count = parseInt(savedCount);
+                updateCount();
+            }
+        }
+
+    </script>
+
+</body>
+</html>
